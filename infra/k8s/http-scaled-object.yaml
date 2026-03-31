@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: suspicious-hoover-99df70f03d-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-3284bc-coll-570fc2d253a74ac28e5b95fb1dda4a3c/ # e.g. /infallible-naveen-... suspicious-hoover-99df70f03d/
+  scaleTargetRef:
+    name: suspicious-hoover-99df70f03d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: suspicious-hoover-99df70f03d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
